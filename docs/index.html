@@ -366,6 +366,7 @@
       <div class="sb-right muted">
         <span id="status-kill-pill" class="pill pill-red hidden">5V CUT</span>
         <span>ESP-NOW</span>
+        <button id="fs-btn" onclick="goFullscreenAndBoot()" style="background:#14141b;border:1px solid #2a2a34;color:#ffffff;border-radius:8px;padding:2px 7px;font-size:12px;cursor:pointer;">⛶</button>
         <span id="battery-text" class="bold" style="color:#ffffff;">86%</span>
       </div>
     </div>
@@ -641,7 +642,7 @@
             <div class="muted">OS Build: <span style="color:#fff;">THE CARLEEL OS v0.1</span></div>
           </div>
 
-          <button class="btn btn-primary btn-full" onclick="goHome(); startBoot();">↻ Reboot THE CARLEEL OS (Replay 2-Stage Boot)</button>
+          <button class="btn btn-primary btn-full" onclick="goFullscreenAndBoot();">↻ Reboot THE CARLEEL OS (Replay 2-Stage Boot)</button>
           <button class="btn btn-full" onclick="openAndroidSettings()">Open Android System Settings</button>
         </div>
       </div>
@@ -1214,8 +1215,23 @@
       }, 950);
     }
 
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(function(){});
+    function requestFS() {
+      var el = document.documentElement;
+      try {
+        if (el.requestFullscreen) el.requestFullscreen();
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      } catch (e) {}
+    }
+    function goFullscreenAndBoot() {
+      requestFS();
+      goHome();
+      startBoot();
+    }
+    // Unregister any old buggy WebAPK service workers
+    if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+      navigator.serviceWorker.getRegistrations().then(function(regs) {
+        for (var i = 0; i < regs.length; i++) regs[i].unregister();
+      }).catch(function(){});
     }
     // INIT
     renderHome();

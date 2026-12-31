@@ -91,7 +91,7 @@ public class MainActivity extends Activity {
 
     private void startLocalAssetServer() {
         try {
-            localServer = new ServerSocket(0, 8, InetAddress.getByName("127.0.0.1"));
+            localServer = new ServerSocket(0, 8, InetAddress.getLoopbackAddress());
             serverPort = localServer.getLocalPort();
             serverRunning = true;
             Thread t = new Thread(new Runnable() {
@@ -101,7 +101,7 @@ public class MainActivity extends Activity {
                         try {
                             final Socket client = localServer.accept();
                             handleClient(client);
-                        } catch (IOException ignored) {
+                        } catch (Throwable ignored) {
                             if (!serverRunning) break;
                         }
                     }
@@ -109,7 +109,7 @@ public class MainActivity extends Activity {
             });
             t.setDaemon(true);
             t.start();
-        } catch (IOException e) {
+        } catch (Throwable e) {
             serverPort = 0;
         }
     }
