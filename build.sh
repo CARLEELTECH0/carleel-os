@@ -21,7 +21,7 @@ cp -f "$ROOT/app/src/main/res/mipmap-xxhdpi/ic_launcher.png" "$ROOT/app/src/main
   -o "$OUT/base.apk" \
   "$OUT/res_compiled/resources.zip"
 
-javac -source 11 -target 11 -classpath "$PLAT" \
+javac -source 8 -target 8 -classpath "$PLAT" \
   -d "$OUT/classes" \
   "$OUT/gen/com/carleel/os/R.java" \
   "$ROOT/app/src/main/java/com/carleel/os/MainActivity.java"
